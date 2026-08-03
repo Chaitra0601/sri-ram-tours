@@ -1,3 +1,8 @@
+#hero-name::placeholder,
+#hero-phone::placeholder {
+  color: rgba(255,255,255,0.75);
+  opacity: 1;
+}
 :root {
   --text: #6b6375;
   --text-h: #08060d;

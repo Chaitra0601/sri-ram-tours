@@ -347,7 +347,18 @@ function FareEstimator({ onBook }) {
   );
 }
 
-const inputStyle = { padding: "12px 14px", border: "1.5px solid #e2e8f0", borderRadius: 8, fontSize: 14, outline: "none", fontFamily: "inherit", color: "#1e293b", background: "#f8fafc" };
+const inputStyle = {
+  padding: "12px 14px",
+  border: "1.5px solid #e2e8f0",
+  borderRadius: 8,
+  fontSize: 14,
+  outline: "none",
+  fontFamily: "inherit",
+  color: "#ffffff",
+  background: "rgba(255,255,255,0.10)",
+  width: "100%",
+  transition: "all 0.3s ease",
+};
 const btnPrimary = { padding: "13px 28px", background: "linear-gradient(135deg, #f97316 0%, #ea580c 100%)", color: "#fff", border: "none", borderRadius: 10, fontSize: 15, fontWeight: 700, cursor: "pointer", width: "100%", marginTop: 4, letterSpacing: 0.3 };
 const btnSecondary = { padding: "12px 28px", background: "transparent", color: "#1e3a5f", border: "2px solid #1e3a5f", borderRadius: 10, fontSize: 15, fontWeight: 600, cursor: "pointer", letterSpacing: 0.3 };
 const btnWhatsApp = { padding: "13px 28px", background: "linear-gradient(135deg, #25d366 0%, #128c7e 100%)", color: "#fff", border: "none", borderRadius: 10, fontSize: 15, fontWeight: 700, cursor: "pointer", display: "flex", alignItems: "center", gap: 8 };
@@ -571,13 +582,16 @@ export default function App() {
             <div>
               <div className="fade-in" style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "rgba(249,115,22,0.15)", border: "1px solid rgba(249,115,22,0.4)", borderRadius: 24, padding: "6px 16px", marginBottom: 24 }}>
                 <StarRating count={5} size={13} />
-                <span style={{ color: "#fb923c", fontSize: 13, fontWeight: 600 }}>Rated #1 Travel Agency in Bengaluru</span>
+                <span style={{ color: "#fb923c", fontSize: 13, fontWeight: 600 }}>Trusted by Hundreds of Happy Customers</span>
               </div>
               <h1 className="display-font fade-in" style={{ color: "#fff", fontSize: "clamp(36px, 5vw, 62px)", lineHeight: 1.1, marginBottom: 20, animationDelay: "0.1s" }}>
-                Your Trusted <span style={{ color: "#f97316" }}>Travel Partner</span> for Safe & Memorable Journeys
+                Your Trusted <span style={{ color: "#f97316" }}>Travel Partner</span> Airport Transfers • Outstation Trips • Bangalore City Rides
               </h1>
               <p className="fade-in" style={{ color: "rgba(255,255,255,0.72)", fontSize: 17, lineHeight: 1.8, marginBottom: 32, animationDelay: "0.2s" }}>
-                From city rides to cross-country adventures — Sri Ram Tours handles every mile with professionalism, safety, and a smile. Operating since 2018.
+                Book reliable Airport Transfers, Bangalore City Rides,
+Outstation Cabs and Holiday Tours with Sri Ram Tours & Travels,
+Professional drivers, clean vehicles and 24×7 customer support,
+Operating since 2018.
               </p>
               <div className="fade-in hero-buttons" style={{ display: "flex", gap: 12, flexWrap: "wrap", animationDelay: "0.3s" }}>
                 <button onClick={() => openModal()} style={{ ...btnPrimary, width: "auto", padding: "14px 32px", fontSize: 15, borderRadius: 12, marginTop: 0 }}>🗺️ Plan Your Journey</button>
@@ -601,11 +615,43 @@ export default function App() {
                 <h3 style={{ color: "#fff", fontWeight: 700, fontSize: 18, marginBottom: 4 }}>Quick Booking</h3>
                 <p style={{ color: "rgba(255,255,255,0.6)", fontSize: 13, marginBottom: 20 }}>Fill in your details, we'll call back in minutes.</p>
                 <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-                  <input placeholder="Your Name" style={{ ...inputStyle, background: "rgba(255,255,255,0.1)", border: "1.5px solid rgba(255,255,255,0.2)", color: "#fff" }} id="hero-name" />
-                  <input placeholder="Phone Number" type="tel" style={{ ...inputStyle, background: "rgba(255,255,255,0.1)", border: "1.5px solid rgba(255,255,255,0.2)", color: "#fff" }} id="hero-phone" />
-                  <select style={{ ...inputStyle, background: "rgba(255,255,255,0.1)", border: "1.5px solid rgba(255,255,255,0.2)", color: "#fff" }} id="hero-service">
-                    <option value="">Select Service</option>
-                    {SERVICES.map(s => <option key={s.title} value={s.title}>{s.title}</option>)}
+                  <input
+  placeholder="Enter Your Name"
+  id="hero-name"
+  style={{
+    ...inputStyle,
+    background: "rgba(255,255,255,0.10)",
+    border: "1.5px solid rgba(255,255,255,0.2)",
+    color: "#ffffff",
+  }}
+/>
+<input
+  type="tel"
+  placeholder="Enter Mobile Number"
+  id="hero-phone"
+  style={{
+    ...inputStyle,
+    background: "rgba(255,255,255,0.10)",
+    border: "1.5px solid rgba(255,255,255,0.2)",
+    color: "#ffffff",
+  }}
+/>
+                 <select style={{ ...inputStyle, background: "rgba(255,255,255,0.1)", border: "1.5px solid rgba(255,255,255,0.2)", color: "#fff" }} id="hero-service">
+                    <option value="" disabled>
+  Select Service
+</option>
+                    {SERVICES.map((s) => (
+  <option
+    key={s.title}
+    value={s.title}
+    style={{
+      background: "#ffffff",
+      color: "#1e293b",
+    }}
+  >
+    {s.title}
+  </option>
+))}
                   </select>
                   <button onClick={() => {
                     const n = document.getElementById("hero-name")?.value;
@@ -616,7 +662,7 @@ export default function App() {
                   }} style={{ ...btnPrimary, marginTop: 4 }}>📲 Request Callback</button>
                 </div>
                 <div style={{ display: "flex", gap: 8, marginTop: 16 }}>
-                  {["Airport Transfer", "Outstation", "City Ride"].map(tag => (
+                  {["Airport Transfer", "Outstation Trips", "City Rides", "Temple Tours", "Corporate Travel", "Tour Packages"].map(tag => (
                     <span key={tag} onClick={() => openModal(tag)} style={{ background: "rgba(249,115,22,0.2)", color: "#fb923c", borderRadius: 20, padding: "4px 12px", fontSize: 11, fontWeight: 600, cursor: "pointer" }}>{tag}</span>
                   ))}
                 </div>
@@ -626,28 +672,112 @@ export default function App() {
         </div>
       </section>
 
-      {/* ─── TRUST BAR ─── */}
-      <section style={{ background: "#fff", borderBottom: "1px solid #f1f5f9", padding: "24px 0" }}>
-        <div className="container">
-          <div style={{ display: "flex", justifyContent: "space-around", flexWrap: "wrap", gap: 20 }}>
-            {[
-              ["🏆", "ISO Certified", "Quality service standards"],
-              ["🛡️", "Fully Insured", "All vehicles covered"],
-              ["✅", "Police Verified", "Background-checked drivers"],
-              ["💳", "Easy Payments", "UPI, Card & Cash accepted"],
-              ["📑", "GST Invoices", "For corporate clients"],
-            ].map(([icon, title, sub]) => (
-              <div key={title} style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <span style={{ fontSize: 24 }}>{icon}</span>
-                <div>
-                  <div style={{ fontWeight: 700, fontSize: 14, color: "#1e3a5f" }}>{title}</div>
-                  <div style={{ fontSize: 12, color: "#94a3b8" }}>{sub}</div>
-                </div>
-              </div>
-            ))}
+ {/* ─── TRUST BAR ─── */}
+<section
+  style={{
+    background: "#ffffff",
+    borderBottom: "1px solid #e2e8f0",
+    padding: "24px 0",
+  }}
+>
+  <div className="container">
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+        gap: "20px",
+        alignItems: "center",
+      }}
+    >
+      {[
+        {
+          icon: "⭐",
+          title: "19+ Google Reviews",
+          sub: "Rated 5.0 by happy customers",
+          link: "YOUR_GOOGLE_REVIEW_LINK",
+        },
+        {
+          icon: "🛡️",
+          title: "Verified Drivers",
+          sub: "Professional & experienced chauffeurs",
+        },
+        {
+          icon: "🚖",
+          title: "Clean Vehicles",
+          sub: "Well-maintained & sanitized fleet",
+        },
+        {
+          icon: "💳",
+          title: "Easy Payments",
+          sub: "UPI, Cash & Bank Transfer accepted",
+        },
+        {
+          icon: "📞",
+          title: "24×7 Customer Support",
+          sub: "Always ready to assist you",
+        },
+      ].map((item) => (
+        <div
+          key={item.title}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "14px",
+            background: "#fff",
+            padding: "14px 18px",
+            borderRadius: "12px",
+            border: "1px solid #e2e8f0",
+            transition: "0.3s",
+            cursor: item.link ? "pointer" : "default",
+            boxShadow: "0 2px 10px rgba(0,0,0,0.04)",
+          }}
+          onClick={() => {
+            if (item.link) window.open(item.link, "_blank");
+          }}
+        >
+          <div
+            style={{
+              width: "50px",
+              height: "50px",
+              borderRadius: "50%",
+              background: "#fff7ed",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontSize: "24px",
+              flexShrink: 0,
+            }}
+          >
+            {item.icon}
+          </div>
+
+          <div>
+            <div
+              style={{
+                fontWeight: 700,
+                fontSize: "15px",
+                color: "#1e3a5f",
+                marginBottom: "4px",
+              }}
+            >
+              {item.title}
+            </div>
+
+            <div
+              style={{
+                fontSize: "13px",
+                color: "#64748b",
+                lineHeight: "1.5",
+              }}
+            >
+              {item.sub}
+            </div>
           </div>
         </div>
-      </section>
+      ))}
+    </div>
+  </div>
+</section>
 
       {/* ─── ABOUT ─── */}
       <section id="about" style={sectionStyle("#fff")}>
